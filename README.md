@@ -1,6 +1,6 @@
 # AWS Cloud Security Project
 
-A small serverless notes web app on AWS, built to practice designing, securing, testing and documenting a cloud workload. It is a practice project: no real data was stored, and the AWS resources are removed once the documentation is complete.
+A small serverless notes web app on AWS, built to practice designing, securing, testing and documenting a cloud workload. It was a practice project: no real data was stored. The live site was taken down and all AWS resources were deleted on December 24, 2026; the screenshots in the evidence folder document the work.
 
 **Author:** Michael Ungar
 
