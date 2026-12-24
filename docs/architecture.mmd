@@ -1,0 +1,10 @@
+flowchart TD
+    B["User's web browser"] -->|HTTPS| CF["CloudFront + AWS WAF<br/>managed rules, SQL injection rules, rate limit<br/>adds a secret header to API requests"]
+    B -. "sign in, get token" .-> CG["Amazon Cognito<br/>no self-registration"]
+    CF -->|web page files| S3["Amazon S3 (private)<br/>public access blocked<br/>readable only through CloudFront"]
+    CF -->|"/api/* requests"| AG["API Gateway (HTTP API)<br/>requires a valid Cognito token"]
+    AG --> LM["Lambda function notes-api<br/>refuses requests without the header<br/>least-privilege IAM role"]
+    LM --> DB["DynamoDB table notes<br/>notes stored per user<br/>encrypted with a customer managed KMS key"]
+    CT["CloudTrail<br/>records account activity"]
+    CW["CloudWatch error alarm"] --> SNS["SNS email alert"]
+    LM -. "errors" .-> CW
